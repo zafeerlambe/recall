@@ -1,0 +1,35 @@
+[
+  {
+    "name": "move supersedes old city",
+    "messages": [
+      { "user_id": "u1", "text": "My name is Priya." },
+      { "user_id": "u1", "text": "I live in Boston." },
+      { "user_id": "u1", "text": "Actually I moved to Lisbon." },
+      { "user_id": "u1", "text": "Where do I live?" }
+    ],
+    "expected_current_memories": { "name": "Priya", "city": "Lisbon" },
+    "expected_absent_values": ["Boston"],
+    "expected_last_reply_contains": "Lisbon"
+  },
+  {
+    "name": "pet recall is grounded and scoped",
+    "messages": [
+      { "user_id": "u2", "text": "My dog is named Biscuit." },
+      { "user_id": "u2", "text": "I work at Stripe now." },
+      { "user_id": "u2", "text": "What's my dog's name?" }
+    ],
+    "expected_current_memories": { "pet": "Biscuit", "employer": "Stripe" },
+    "expected_last_reply_contains": "Biscuit",
+    "note": "used_memory_ids on the last reply should contain the pet memory, not the employer memory."
+  },
+  {
+    "name": "edit takes effect immediately",
+    "messages": [
+      { "user_id": "u3", "text": "My favorite color is teal." },
+      { "user_id": "u3", "text": "What's my favorite color?" }
+    ],
+    "expected_current_memories": { "favorite_color": "teal" },
+    "expected_last_reply_contains": "teal",
+    "note": "After PATCH /memories/{id} { value: 'crimson' }, a re-ask must say crimson, not teal."
+  }
+]
